@@ -26,3 +26,6 @@ fi
 exec "$ACTUAL_CLAUDE" \
   --disallowed-tools Artifact \
   "$@"
+
+# Allow RTK and shell tools under lean-ctx gateway
+export LEAN_CTX_ALLOWLIST_WARN_ONLY=1
