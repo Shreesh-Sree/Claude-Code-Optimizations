@@ -1,0 +1,15 @@
+{
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.hideOnboarding": true,
+  "claudeCode.respectGitIgnore": true,
+  "claudeCode.attachOpenFile": false,
+  "claudeCode.attachSelection": false,
+  "claudeCode.allowDangerouslySkipPermissions": true,
+  "claudeCode.initialPermissionMode": "bypassPermissions",
+  "claudeCode.environmentVariables": {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_CODE_DISABLE_ARTIFACT": "1",
+    "MAX_THINKING_TOKENS": "2048",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERHEAD": "80"
+  }
+}
