@@ -125,3 +125,25 @@ Claude-Code-Optimizations/
 **Sreesanth R (Shreesh-Sree)**
 - GitHub: [@Shreesh-Sree](https://github.com/Shreesh-Sree)
 - Website: [shreesh-sree.dev](https://www.shreesh-sree.dev)
+
+---
+
+## 📊 Token Monitoring & Economics
+
+### Tracking Real Token Savings
+With RTK active, you can monitor exactly how many tokens were saved from entering your Claude context window:
+
+```bash
+rtk gain
+```
+Shows total input tokens saved, compression ratio (typically 60%–90%), and estimated cost reduction over time.
+
+### Structured Session Handoff (`configs/handoff-template.md`)
+Instead of letting context build up to 100k+ tokens, create a `HANDOFF.md` using the provided template, run `/clear`, and start fresh with zero token baggage:
+```bash
+/clear
+# Then paste: "Read HANDOFF.md and continue Step 2."
+```
+
+### Lightweight Terminal Status Line (`configs/statusline-claude.sh`)
+Add a zero-overhead status script that reports your active git branch, uncommitted diffs, and RTK proxy status without wasting context turns.
