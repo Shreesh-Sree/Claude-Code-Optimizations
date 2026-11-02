@@ -1,0 +1,8 @@
+# Recommended Git output optimizations for AI agents
+[status]
+    short = true
+    branch = true
+[diff]
+    color = never
+[log]
+    date = short

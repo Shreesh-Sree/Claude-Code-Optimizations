@@ -1,4 +1,4 @@
-# ⚡ Claude Code & VS Code Plugin Optimizations
+# ⚡ Claude Code & VS Code Plugin Ultra-Optimizations
 
 Production-grade configuration, token optimization, and context management guide for **Anthropic's Claude Code CLI** and the **Claude Code VS Code Extension**.
 
@@ -18,7 +18,7 @@ bash scripts/install.sh
 
 ---
 
-## 🛠️ What This Optimizes
+## 🛠️ Complete Optimization Layers
 
 ### 1. Terminal Output Compression via RTK
 When Claude Code runs commands like `git status`, `pnpm test`, or `go test`, raw terminal logs normally get dumped straight into the context window.
@@ -45,8 +45,8 @@ Prevents Claude Code from performing blind directory walks over giant directorie
 * Package lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`)
 * Source maps (`*.map`), minified scripts (`*.min.js`), and binary dumps.
 
-### 5. VS Code Claude Extension Optimizations
-Located in `~/Library/Application Support/Code/User/settings.json`:
+### 5. Advanced VS Code Extension Settings
+Configured in `~/Library/Application Support/Code/User/settings.json`:
 
 ```json
 {
@@ -57,6 +57,10 @@ Located in `~/Library/Application Support/Code/User/settings.json`:
   "claudeCode.attachSelection": false,
   "claudeCode.allowDangerouslySkipPermissions": true,
   "claudeCode.initialPermissionMode": "bypassPermissions",
+  "claudeCode.focusView": true,
+  "claudeCode.autosave": true,
+  "claudeCode.lockEditorGroups": true,
+  "claudeCode.archiveInactiveSessions": "2h",
   "claudeCode.environmentVariables": {
     "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
     "CLAUDE_CODE_DISABLE_ARTIFACT": "1",
@@ -65,9 +69,25 @@ Located in `~/Library/Application Support/Code/User/settings.json`:
   }
 }
 ```
+
+* **`claudeCode.focusView: true`**: Hides in-progress verbose tool calls, collapsing logs and presenting only prompt and response text.
+* **`claudeCode.autosave: true`**: Automatically syncs file changes before Claude executes tests or reads source files, preventing stale-state test retries.
+* **`claudeCode.lockEditorGroups: true`**: Locks Claude tabs into a dedicated editor group, keeping opened files in separate view panes.
+* **`claudeCode.archiveInactiveSessions: "2h"`**: Automatically cleans up dead sessions after 2 hours to avoid memory leaks.
 * **`claudeCode.attachOpenFile: false`**: Stops the extension from automatically dumping your currently active tab into every single message context.
 * **`claudeCode.attachSelection: false`**: Avoids accidental multi-thousand-line code attachments unless explicitly tagged with `@`.
-* **`claudeCode.respectGitIgnore: true`**: Enforces strict `.gitignore` respect inside file search tool calls.
+
+### 6. Git Output Tuning (`git-config-additions.txt`)
+Configure compact Git defaults so terminal logs return minimal formatting characters:
+```gitconfig
+[status]
+    short = true
+    branch = true
+[diff]
+    color = never
+[log]
+    date = short
+```
 
 ---
 
@@ -78,7 +98,8 @@ Claude-Code-Optimizations/
 ├── README.md
 ├── configs/
 │   ├── settings.json          # Drop-in ~/.claude/settings.json
-│   ├── vscode-settings.json   # Recommended VS Code settings additions
+│   ├── vscode-settings.json   # Advanced VS Code extension configuration
+│   ├── git-config-additions.txt # Compact git output settings
 │   └── .claudeignore          # Global ignore rules for ~/.claude/.claudeignore
 ├── rules/
 │   └── CLAUDE.md              # Lean, token-efficient system prompts and engineering rules
