@@ -15,5 +15,6 @@
     "CLAUDE_CODE_DISABLE_ARTIFACT": "1",
     "MAX_THINKING_TOKENS": "2048",
     "CLAUDE_AUTOCOMPACT_PCT_OVERHEAD": "80"
-  }
+  },
+  "claudeCode.claudeProcessWrapper": "$HOME/.local/bin/claude"
 }

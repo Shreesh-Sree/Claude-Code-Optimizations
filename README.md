@@ -16,6 +16,10 @@ Run the installer script to automatically download `rg` (ripgrep), `rtk` (Rust T
 git clone https://github.com/Shreesh-Sree/Claude-Code-Optimizations.git
 cd Claude-Code-Optimizations
 bash scripts/install.sh
+
+# Optional: Use the hardened CLI harness wrapper
+cp scripts/claude-wrapper.sh "$HOME/.local/bin/claude"
+chmod +x "$HOME/.local/bin/claude"
 ```
 
 ---
