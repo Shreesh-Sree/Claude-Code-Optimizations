@@ -147,3 +147,9 @@ Instead of letting context build up to 100k+ tokens, create a `HANDOFF.md` using
 
 ### Lightweight Terminal Status Line (`configs/statusline-claude.sh`)
 Add a zero-overhead status script that reports your active git branch, uncommitted diffs, and RTK proxy status without wasting context turns.
+
+### 7. RTK Engine Tuning (`configs/rtk-config.toml`)
+Default CLI tools emit terminal ANSI colors, decorative emojis, and broad search outputs.
+* **`colors: false` & `emoji: false`**: Strips invisible ANSI color codes and multi-byte UTF-8 emojis that LLM tokenizers split into multiple subword tokens.
+* **`grep_max_results: 80`**: Prevents accidental full-project keyword grep dumps from saturating the context.
+* **`passthrough_max_chars: 1500`**: Automatically truncates verbose compiler/linter outputs to the relevant first failure lines.

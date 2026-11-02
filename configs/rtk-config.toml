@@ -1,0 +1,49 @@
+# Highly-tuned RTK (Rust Token Killer) Configuration
+# Location: ~/Library/Application Support/rtk/config.toml (macOS) or ~/.config/rtk/config.toml (Linux)
+
+[tracking]
+enabled = true
+history_days = 90
+
+[display]
+colors = false        # Strips ANSI color sequences to eliminate token bloat
+emoji = false         # Eliminates multi-byte emoji character tokens
+max_width = 100
+
+[filters]
+ignore_dirs = [
+    ".git",
+    "node_modules",
+    ".next",
+    "target",
+    "__pycache__",
+    ".venv",
+    "vendor",
+    "dist",
+    "build",
+    "coverage"
+]
+ignore_files = [
+    "*.lock",
+    "*.min.js",
+    "*.min.css",
+    "*.map",
+    "*.bin",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock"
+]
+
+[limits]
+grep_max_results = 80          # Tight cap to prevent 10k token search floods
+grep_max_per_file = 10
+status_max_files = 10          # Compact git status file listings
+status_max_untracked = 5
+passthrough_max_chars = 1500   # Truncate noisy build output
+
+[telemetry]
+enabled = false
+consent_given = false
+
+[awareness]
+level = "default"
