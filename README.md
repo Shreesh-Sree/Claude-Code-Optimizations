@@ -1,12 +1,14 @@
-# ⚡ Claude Code & VS Code Plugin Ultra-Optimizations
+<div style="font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+# Claude Code & VS Code Plugin Ultra-Optimizations
 
 Production-grade configuration, token optimization, and context management guide for **Anthropic's Claude Code CLI** and the **Claude Code VS Code Extension**.
 
-By default, Claude Code loads massive tool schemas, HTML artifact renderers, unchecked thinking tokens, and verbose terminal outputs that can burn **20k–50k+ tokens per turn** before writing any code. This repository provides battle-tested settings and automation to cut token usage by **60%–90%** and speed up tool execution.
+By default, Claude Code loads massive tool schemas, HTML artifact renderers, unchecked thinking tokens, and verbose terminal outputs that can burn **20k to 50k+ tokens per turn** before writing any code. This repository provides battle-tested settings and automation to cut token usage by **60% to 90%** and speed up tool execution.
 
 ---
 
-## 🚀 Quick Setup
+## Quick Setup
 
 Run the installer script to automatically download `rg` (ripgrep), `rtk` (Rust Token Killer), and configure your shell environment:
 
@@ -18,18 +20,18 @@ bash scripts/install.sh
 
 ---
 
-## 🛠️ Complete Optimization Layers
+## Complete Optimization Layers
 
 ### 1. Terminal Output Compression via RTK
 When Claude Code runs commands like `git status`, `pnpm test`, or `go test`, raw terminal logs normally get dumped straight into the context window.
 * **Solution**: [RTK (Rust Token Killer)](https://github.com/rtk-ai/rtk) acts as a high-performance proxy hook registered directly in `~/.claude/settings.json`.
-* Automatically compresses stdout/stderr by **60%–90%** while preserving error signals and actionable test failures.
+* Automatically compresses stdout and stderr by **60% to 90%** while preserving error signals and actionable test failures.
 
 ### 2. Disabling Heavy Tool Overhead (Artifacts & Web)
-* `"enableArtifact": false` & `export CLAUDE_CODE_DISABLE_ARTIFACT=1`:
-  Saves **10,000–15,000 tokens per prompt turn** by stopping Claude from loading HTML/web artifact tool schemas on backend/CLI/systems projects.
+* `"enableArtifact": false` and `export CLAUDE_CODE_DISABLE_ARTIFACT=1`:
+  Saves **10,000 to 15,000 tokens per prompt turn** by stopping Claude from loading HTML and web artifact tool schemas on backend, CLI, and systems projects.
 * `export ENABLE_CLAUDEAI_MCP_SERVERS=false`:
-  Stops Claude Code from loading external web/cloud MCP schemas from your Claude.ai account (Google Drive, Notion, Slack).
+  Stops Claude Code from loading external web and cloud MCP schemas from your Claude.ai account (Google Drive, Notion, Slack).
 
 ### 3. Thinking & Context Budget Controls
 * `export MAX_THINKING_TOKENS=2048`:
@@ -89,46 +91,15 @@ Configure compact Git defaults so terminal logs return minimal formatting charac
     date = short
 ```
 
----
-
-## 📁 Repository Structure
-
-```text
-Claude-Code-Optimizations/
-├── README.md
-├── configs/
-│   ├── settings.json          # Drop-in ~/.claude/settings.json
-│   ├── vscode-settings.json   # Advanced VS Code extension configuration
-│   ├── git-config-additions.txt # Compact git output settings
-│   └── .claudeignore          # Global ignore rules for ~/.claude/.claudeignore
-├── rules/
-│   └── CLAUDE.md              # Lean, token-efficient system prompts and engineering rules
-└── scripts/
-    └── install.sh             # Setup script for macOS & Linux
-```
+### 7. RTK Engine Tuning (`configs/rtk-config.toml`)
+Default CLI tools emit terminal ANSI colors, decorative emojis, and broad search outputs.
+* **`colors: false` and `emoji: false`**: Strips invisible ANSI color codes and multi-byte UTF-8 emojis that LLM tokenizers split into multiple subword tokens.
+* **`grep_max_results: 80`**: Prevents accidental full-project keyword grep dumps from saturating the context.
+* **`passthrough_max_chars: 1500`**: Automatically truncates verbose compiler and linter outputs to the relevant first failure lines.
 
 ---
 
-## 💡 Best Practices for Daily Usage
-
-1. **The "Pinpoint File" Rule**:
-   - ❌ *"Fix the bug in the auth token expiry"* (Claude triggers 10+ recursive find/grep calls).
-   - ✅ *"In `internal/auth/jwt.go:42`, fix the UTC parsing error and run `go test ./internal/auth`"*.
-2. **Shift + Tab (Plan Mode)**:
-   - For any multi-step feature, enter Plan Mode first. Agree on a 3-step checklist before touching code to avoid rolling back 300 lines of dead ends.
-3. **Session Hygiene**:
-   - Run `/clear` frequently when switching tasks. Carrying over 100k tokens from a previous task degrades reasoning quality and burns tokens on every turn.
-
----
-
-## 👤 Author
-**Sreesanth R (Shreesh-Sree)**
-- GitHub: [@Shreesh-Sree](https://github.com/Shreesh-Sree)
-- Website: [shreesh-sree.dev](https://www.shreesh-sree.dev)
-
----
-
-## 📊 Token Monitoring & Economics
+## Token Monitoring & Economics
 
 ### Tracking Real Token Savings
 With RTK active, you can monitor exactly how many tokens were saved from entering your Claude context window:
@@ -136,7 +107,7 @@ With RTK active, you can monitor exactly how many tokens were saved from enterin
 ```bash
 rtk gain
 ```
-Shows total input tokens saved, compression ratio (typically 60%–90%), and estimated cost reduction over time.
+Shows total input tokens saved, compression ratio (typically 60% to 90%), and estimated cost reduction over time.
 
 ### Structured Session Handoff (`configs/handoff-template.md`)
 Instead of letting context build up to 100k+ tokens, create a `HANDOFF.md` using the provided template, run `/clear`, and start fresh with zero token baggage:
@@ -148,8 +119,44 @@ Instead of letting context build up to 100k+ tokens, create a `HANDOFF.md` using
 ### Lightweight Terminal Status Line (`configs/statusline-claude.sh`)
 Add a zero-overhead status script that reports your active git branch, uncommitted diffs, and RTK proxy status without wasting context turns.
 
-### 7. RTK Engine Tuning (`configs/rtk-config.toml`)
-Default CLI tools emit terminal ANSI colors, decorative emojis, and broad search outputs.
-* **`colors: false` & `emoji: false`**: Strips invisible ANSI color codes and multi-byte UTF-8 emojis that LLM tokenizers split into multiple subword tokens.
-* **`grep_max_results: 80`**: Prevents accidental full-project keyword grep dumps from saturating the context.
-* **`passthrough_max_chars: 1500`**: Automatically truncates verbose compiler/linter outputs to the relevant first failure lines.
+---
+
+## Repository Structure
+
+```text
+Claude-Code-Optimizations/
+├── README.md
+├── configs/
+│   ├── settings.json          # Drop-in ~/.claude/settings.json
+│   ├── vscode-settings.json   # Advanced VS Code extension configuration
+│   ├── git-config-additions.txt # Compact git output settings
+│   ├── rtk-config.toml        # RTK filter and output engine tuning
+│   ├── statusline-claude.sh   # Zero-token statusline script
+│   ├── handoff-template.md    # Session handoff template
+│   └── .claudeignore          # Global ignore rules for ~/.claude/.claudeignore
+├── rules/
+│   └── CLAUDE.md              # Lean, token-efficient system prompts and engineering rules
+└── scripts/
+    └── install.sh             # Setup script for macOS & Linux
+```
+
+---
+
+## Best Practices for Daily Usage
+
+1. **The Pinpoint File Rule**:
+   * Avoid generic prompts: *"Fix the bug in the auth token expiry"* (triggers 10+ recursive searches).
+   * Be specific: *"In `internal/auth/jwt.go:42`, fix the UTC parsing error and run `go test ./internal/auth`"*.
+2. **Shift + Tab (Plan Mode)**:
+   * For any multi-step feature, enter Plan Mode first. Agree on a 3-step checklist before touching code to avoid rolling back 300 lines of dead ends.
+3. **Session Hygiene**:
+   * Run `/clear` frequently when switching tasks. Carrying over 100k tokens from a previous task degrades reasoning quality and burns tokens on every turn.
+
+---
+
+## Author
+**Sreesanth R (Shreesh-Sree)**
+* GitHub: [@Shreesh-Sree](https://github.com/Shreesh-Sree)
+* Website: [shreesh-sree.dev](https://shreesh-sree.dev)
+
+</div>
