@@ -1,0 +1,18 @@
+README.md
+  h_05a82d06d5f9e3 128-149
+configs/handoff-template.md
+  h_05a82d06d5f9e3 1-16
+configs/statusline-claude.sh
+  h_05a82d06d5f9e3 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cdebec16a1512dd9b250d933d1059066e24e887b",
+  "prompts": {},
+  "humans": {
+    "h_05a82d06d5f9e3": {
+      "author": "Shreesh <shreesh@ALLENs-Mac-mini.local>"
+    }
+  }
+}
