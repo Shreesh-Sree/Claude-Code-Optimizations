@@ -1,0 +1,18 @@
+README.md
+  h_05a82d06d5f9e3 1,21,48-49,60-63,72-76,79-90,101-102
+configs/git-config-additions.txt
+  h_05a82d06d5f9e3 1-8
+configs/vscode-settings.json
+  h_05a82d06d5f9e3 9-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "54a9b91950fa51522439fbe8e32d88970d5d3245",
+  "prompts": {},
+  "humans": {
+    "h_05a82d06d5f9e3": {
+      "author": "Shreesh <shreesh@ALLENs-Mac-mini.local>"
+    }
+  }
+}
