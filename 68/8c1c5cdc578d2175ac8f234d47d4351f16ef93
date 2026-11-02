@@ -1,0 +1,18 @@
+README.md
+  h_05a82d06d5f9e3 19-22
+configs/vscode-settings.json
+  h_05a82d06d5f9e3 18-20
+scripts/claude-wrapper.sh
+  h_05a82d06d5f9e3 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "688c1c5cdc578d2175ac8f234d47d4351f16ef93",
+  "prompts": {},
+  "humans": {
+    "h_05a82d06d5f9e3": {
+      "author": "Shreesh <shreesh@ALLENs-Mac-mini.local>"
+    }
+  }
+}
