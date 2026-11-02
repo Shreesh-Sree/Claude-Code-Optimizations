@@ -1,8 +1,10 @@
 {
   "syncClaudeAiPlugins": false,
+  "syncClaudeAiSkills": false,
+  "disableClaudeAiSkills": true,
+  "disableClaudeAiConnectors": true,
   "enableArtifact": false,
   "model": "sonnet",
-  "disableClaudeAiConnectors": true,
   "deniedMcpServers": [
     { "serverName": "browserbase" },
     { "serverName": "design-extractor" },
