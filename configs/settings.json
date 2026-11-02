@@ -6,14 +6,30 @@
   "enableArtifact": false,
   "model": "sonnet",
   "deniedMcpServers": [
-    { "serverName": "browserbase" },
-    { "serverName": "design-extractor" },
-    { "serverName": "figma" },
-    { "serverName": "figma-context" },
-    { "serverName": "magic" },
-    { "serverName": "mdvp" },
-    { "serverName": "storybook" },
-    { "serverName": "vercel" }
+    {
+      "serverName": "browserbase"
+    },
+    {
+      "serverName": "design-extractor"
+    },
+    {
+      "serverName": "figma"
+    },
+    {
+      "serverName": "figma-context"
+    },
+    {
+      "serverName": "magic"
+    },
+    {
+      "serverName": "mdvp"
+    },
+    {
+      "serverName": "storybook"
+    },
+    {
+      "serverName": "vercel"
+    }
   ],
   "hooks": {
     "PreToolUse": [
@@ -34,7 +50,8 @@
     "feature-dev@claude-plugins-official": true,
     "context7@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true
+    "frontend-design@claude-plugins-official": true,
+    "lean-ctx@lean-ctx": true
   },
   "modelSettings": {
     "claude-opus-5-5": {
