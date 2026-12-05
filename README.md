@@ -161,6 +161,6 @@ Claude-Code-Optimizations/
 ## Author
 **Sreesanth R (Shreesh-Sree)**
 * GitHub: [@Shreesh-Sree](https://github.com/Shreesh-Sree)
-* Website: [shreesh-sree.dev](https://shreesh-sree.dev)
+* Website: [shreesh.algoqx.tech](https://shreesh.algoqx.tech)
 
 </div>
